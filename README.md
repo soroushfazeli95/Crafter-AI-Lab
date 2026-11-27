@@ -1,10 +1,19 @@
 # Crafter AI Lab
 
-**How does a reinforcement learning agent change its behavior when it can predict the consequences of its actions?**
+**How do different kinds of agents behave in the same world, and what can they learn from one another?**
 
-Crafter AI Lab is a Colab-based research project in [Crafter](https://github.com/danijar/crafter), a procedurally generated survival environment. The project studies a two-way feedback loop. An agent's actions determine the experience a world model learns from. In turn, the model's predictions can help the agent choose actions, changing the experience it collects next.
+Crafter AI Lab is a Colab-based research project for comparing how different agents explore, survive, and learn skills in [Crafter](https://github.com/danijar/crafter), a procedurally generated survival environment. It explores how agents learn from rewards, demonstrations, and language instructions, and how a learned world model can help them choose actions.
 
-The repository includes a trained PPO baseline experiment, a pipeline for recording its gameplay, and a notebook for training an action-conditioned world model. Using the model to select actions is the next experiment.
+The repository includes a trained PPO baseline experiment, a pipeline for recording its gameplay, and a notebook for training an action-conditioned world model. Model-guided action selection, imitation learning, and vision–language–action policies are planned experiments.
+
+## How the approaches fit together
+
+| Approach | Role in Crafter |
+| --- | --- |
+| **Reinforcement learning (RL)** | Learn a policy from game rewards. PPO provides the first learned baseline and generates gameplay for training the world model. |
+| **Imitation learning (IL)** | Learn from demonstrations, then test whether that policy gives RL a better starting point for skills that are hard to discover through exploration. |
+| **Vision–language–action (VLA)** | Choose game actions from visual observations and a language goal, such as “collect wood and craft a pickaxe.” Test whether a policy can act on new instructions in unseen worlds. |
+| **World models** | Predict what could happen after candidate actions. An RL, imitation, or VLA policy could use those predictions to look ahead. The resulting gameplay can then provide new training data for the model. |
 
 ## Results so far
 
